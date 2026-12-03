@@ -253,7 +253,26 @@ main{padding:10px 12px 90px}
 <!-- admax -->
 <script src="https://adm.shinobi.jp/s/dd1c81c89a0db725761bf01383af9a92"></script>
 <!-- admax -->
-</footer>
+<details class="vh"><summary>バージョン履歴</summary><ul>
+<li>2026-11-28　v4.4.0</li>
+<li>2026-11-28　v4.3.0</li>
+<li>2026-11-27　v4.2.0</li>
+<li>2026-11-26　v4.1.0</li>
+<li>2026-11-26　v4.0.0</li>
+<li>2026-11-25　v3.1.3</li>
+<li>2026-11-21　v3.1.2</li>
+<li>2026-11-20　v3.1.1</li>
+<li>2026-11-20　v3.1.0</li>
+<li>2026-11-20　v3.0.0</li>
+<li>2026-11-19　v2.2.3</li>
+<li>2026-11-19　v2.2.2</li>
+<li>2026-11-19　v2.2.1</li>
+<li>2026-11-19　v2.2.0</li>
+<li>2026-11-19　v2.1.1</li>
+<li>2026-11-18　v2.1.0</li>
+<li>2026-11-18　v2.0.0</li>
+<li>2026-11-18　v1.0.0</li>
+</ul></details></footer>
 <div class="md" id="md" hidden><div class="box" id="bx"></div></div>
 <div id="toast"></div>
 <button id="totop" title="一番上に戻る">⬆</button>
@@ -297,7 +316,7 @@ async function load(first){
  if(!SB){S.ranges=LS('tn_ranges');S.tasks=LS('tn_tasks').filter(x=>!(dys(x.due)<=-15));SV('tn_tasks',S.tasks);S.news=LS('tn_news');S.events=LS('tn_events');CMT=LS('tn_comments');S.l=1;render(first);drawC();return}
  if(first)api('/rest/v1/rpc/purge_old_tasks',{method:'POST',headers:JH,body:'{}'}).catch(()=>{});
  try{const [a,b,c,ev,t]=await Promise.all([...['ranges','tasks','news'].map(x=>api('/rest/v1/'+x+'?select=*')),api('/rest/v1/events?select=*').catch(()=>[]),api('/rest/v1/comments?select=*&parent_id=is.null&order=pinned.desc,ts.desc&limit='+(CN+1)).catch(()=>api('/rest/v1/comments?select=*&parent_id=is.null&order=ts.desc&limit='+(CN+1)))]);HM=t.length>CN;const tp=t.slice(0,CN),rp=tp.length?await api('/rest/v1/comments?select=*&order=ts.asc&parent_id=in.('+tp.map(x=>x.id).join(',')+')'):[];S.ranges=a;S.tasks=b.filter(x=>!(dys(x.due)<=-15));S.news=c;S.events=ev;CMT=[...tp,...rp];S.l=1;render(first);drawC()}catch(e){S.l=1;render(first);toast('データを読み込めませんでした')}}
-load(1);$('#ft').textContent=(SB?'':'💾 デモモード（この端末のみ保存・Supabase未設定）');
+load(1);$('#ft').textContent='🧭 たちこくナビ v4.4.0 ・ '+(SB?'☁ 共有モード':'💾 デモモード（この端末のみ保存・Supabase未設定）');
 if(SB)setInterval(()=>{if(!document.hidden)load()},60000);
 async function dl(o){try{const b=await (await fetch(o.url)).blob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=o.fn||'file.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('⬇ 保存しました')}catch(e){window.open(o.url,'_blank')}}
 /* ---- render ---- */
