@@ -176,6 +176,10 @@ main{padding:10px 12px 90px}
 .pvb{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;text-decoration:none;color:var(--fg);font-weight:900;background:var(--card);border:1px solid var(--bd);transition:.25s}
 .pvb:hover{translate:0 -4px;border-color:var(--b);box-shadow:0 10px 24px color-mix(in srgb,var(--b) 30%,transparent)}
 .pvb small{display:block;color:var(--mut);font-weight:500;font-size:11px}.pvb .ic{font-size:26px;line-height:1}.pvb .arw{margin-left:auto;color:var(--b);font-size:20px}
+
+.cab{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}.cab .lk{margin:0}.rpc{margin-left:auto;color:var(--mut)}.rpc:hover{color:var(--b);border-color:var(--b)}
+.rtg{margin:6px 0 0 28px}
+.ac .rpt{margin-left:auto;background:none;color:var(--mut);border:1px solid var(--bd);font-size:12px;padding:3px 10px}.ac .rpt:hover{color:var(--b);border-color:var(--b);transform:none}
 </style>
 </head>
 <body>
@@ -215,7 +219,7 @@ main{padding:10px 12px 90px}
     <div class="fc"><b>📄 範囲表</b><p>どの考査（例：2学期期末考査）のものかが一目でわかる形で、範囲表のPDFをダウンロード・閲覧できます。試験日や備考も確認できます。</p></div>
     <div class="fc"><b>📝 課題</b><p>教科・期限・内容を一覧で確認。「あと何日」がカウントダウンされ、期限が近いものは赤く光って知らせます。終わったら「完了」にチェックすれば、達成率リングが伸びます。</p></div>
     <div class="fc"><b>📢 お知らせ・ニュース</b><p>行事の変更や重要な連絡を掲載します。ピン留めされたお知らせは先頭に表示され、最新の1件はトップにも顔を出します。</p></div>
-    <div class="fc"><b>💬 コメント</b><p>ページ下部のコメント欄で、感想や要望を気軽に書き込めます。不適切なコメントは管理者が削除します。👍で共感も伝えられます。荒らしコメント対策機能追加しました。不適切な言葉（NGワード）は、伏せ字や記号をはさんでも自動で投稿できなくなります。</p></div>
+    <div class="fc"><b>💬 コメント</b><p>ページ下部のコメント欄で、感想や要望を気軽に書き込めます。不適切なコメントは管理者が削除します。また、AIによる自動チェックで不適切な可能性があると判定されたコメントは、管理者が確認するまで表示されません。気になる投稿や、範囲表などの間違いは、各カードの「🚩 報告」から知らせてください。返信は折りたたまれていて、「すべての返信を見る」で開けます（開閉の状態は端末が覚えています）。ニックネームも、次回のために端末に保存されます。👍で共感も伝えられます。荒らしコメント対策機能追加しました。不適切な言葉（NGワード）は、伏せ字や記号をはさんでも自動で投稿できなくなります。</p></div>
     <div class="fc"><b>📅 日程カウントダウン</b><p>考査や模試の日程を登録すると、「考査まであと◯日」「模試まであと◯日」がトップに表示されます。考査の時間割（1日目・2日目…の教科）も登録でき、カードから確認できます。</p></div>
     <div class="fc"><b>🔍 検索と絞り込み</b><p>キーワード検索と、考査・教科ごとの絞り込みができます。「/」キーを押すとすぐ検索欄に移動できます。</p></div>
     <div class="fc"><b>🌓 見た目の切替</b><p>ダークモードとライトモードをボタンひとつで切り替えられます。こっそり隠し機能もあるかも？</p></div>
@@ -233,7 +237,6 @@ main{padding:10px 12px 90px}
     <li>コメント欄に、氏名・連絡先・パスワードなどの個人情報を書かないでください。</li>
     <li>他の人を傷つける言葉や、スパム・宣伝の投稿は禁止です。管理者が削除することがあります。</li>
     <li>資料のダウンロードは、個人の学習目的でお使いください。無断での再配布はご遠慮ください。</li>
-    <li>このサイトは検索しても出てきません。リンクを知っている人だけが使えるサイトです。</li>
   <li>不正アクセス対策のため、コメント投稿時のIPアドレスを、管理者だけが見られる形で記録しています。不正アクセスには断固とした対応を取ります。</li>
   </ul>
   <h2 id="pp">利用規約・プライバシーポリシー</h2>
@@ -250,32 +253,15 @@ main{padding:10px 12px 90px}
 <!-- admax -->
 <script src="https://adm.shinobi.jp/s/dd1c81c89a0db725761bf01383af9a92"></script>
 <!-- admax -->
-<details class="vh"><summary>バージョン履歴</summary><ul>
-<li>2026-11-28　v4.4.0</li>
-<li>2026-11-28　v4.3.0</li>
-<li>2026-11-27　v4.2.0</li>
-<li>2026-11-26　v4.1.0</li>
-<li>2026-11-26　v4.0.0</li>
-<li>2026-11-25　v3.1.3</li>
-<li>2026-11-21　v3.1.2</li>
-<li>2026-11-20　v3.1.1</li>
-<li>2026-11-20　v3.1.0</li>
-<li>2026-11-20　v3.0.0</li>
-<li>2026-11-19　v2.2.3</li>
-<li>2026-11-19　v2.2.2</li>
-<li>2026-11-19　v2.2.1</li>
-<li>2026-11-19　v2.2.0</li>
-<li>2026-11-19　v2.1.1</li>
-<li>2026-11-18　v2.1.0</li>
-<li>2026-11-18　v2.0.0</li>
-<li>2026-11-18　v1.0.0</li>
-</ul></details></footer>
+</footer>
+<div class="md" id="md" hidden><div class="box" id="bx"></div></div>
 <div id="toast"></div>
 <button id="totop" title="一番上に戻る">⬆</button>
 <script>
 /* ★★★ Supabase の設定（チャットの手順で取得した値を貼る）★★★ */
 const SB_URL='https://lmsltsroicnapujzesio.supabase.co';              // 例: https://xxxxxxxx.supabase.co
 const SB_KEY='sb_publishable_FZ6dmJtR4Ulc7Ozk4qz-_w_ZpSp_b6N';              // anon public キー
+const SB_FN_KEY='';   // 審査用 Edge Function 専用：旧 anon キー（eyJ... で始まる長い文字列）をここに貼る
 const SB=!!(SB_URL&&SB_KEY);
 const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CP='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-dasharray="2 6" opacity=".5"/><g class="nd"><path class="nb" d="M50 10L62 50H38Z"/><path class="na" d="M50 90L62 50H38Z"/></g><circle cx="50" cy="50" r="5" fill="currentColor"/></svg>';
@@ -284,7 +270,7 @@ const EX=['1学期中間考査','1学期期末考査','2学期中間考査','2�
 const SJ=['国語','数学','英語','理科','社会','物理','化学','生物','地理','歴史','公民','情報','音楽','美術','保健体育','家庭','その他'];
 const LS=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}},SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return 1}catch(e){return 0}};
 const hue=s=>[...String(s)].reduce((a,c)=>a+c.charCodeAt(0)*47,0)%360;
-let CMT=[],IPM={},lastP=0,CN=20,HM=false,RT=null,LKL=new Set(LS('tn_likes'));let S={ranges:[],tasks:[],news:[],events:[]},tab='ranges',flt='',AD=false,DN=new Set(LS('tn_done'));
+const OPN=new Set(LS('tn_open')),RPT=new Set(LS('tn_rpt'));let lastR=0;let CMT=[],IPM={},lastP=0,CN=20,HM=false,RT=null,LKL=new Set(LS('tn_likes'));let S={ranges:[],tasks:[],news:[],events:[]},tab='ranges',flt='',AD=false,DN=new Set(LS('tn_done'));
 const T0=()=>{const d=new Date();d.setHours(0,0,0,0);return d},dys=s=>Math.round((new Date(s+'T00:00')-T0())/864e5);
 const fd=s=>typeof s=='number'?new Date(s).toLocaleDateString('ja-JP'):new Date(s+'T00:00').toLocaleDateString('ja-JP',{month:'long',day:'numeric',weekday:'short'});
 const ttTxt=x=>(x.timetable||[]).map(d=>(d.subs||[]).join(' ')).join(' ');
@@ -308,10 +294,10 @@ function thr(){const n=Date.now();while(RQ.length&&n-RQ[0]>6e4)RQ.shift();if(RQ.
 async function api(path,opt={}){thr();const r=await fetch(SB_URL+path,{...opt,headers:{apikey:SB_KEY,Authorization:'Bearer '+(TOK||SB_KEY),...(opt.headers||{})}});const t=await r.text();if(!r.ok){const e=new Error(t);e.status=r.status;throw e}return t?JSON.parse(t):null}
 function fail(e,m){const t=(e&&e.message)||'';if(/rate limit/i.test(t))toast('⏳ アクセスが集中しています。少し待ってからお試しください');else if(/name reserved/i.test(t))toast('その名前は使えません');else if(/closed/i.test(t))toast('現在この機能は一時停止中です');else toast(m)}
 async function load(first){
- if(!SB){S.ranges=LS('tn_ranges');S.tasks=LS('tn_tasks').filter(x=>!(dys(x.due)<=-3));SV('tn_tasks',S.tasks);S.news=LS('tn_news');S.events=LS('tn_events');CMT=LS('tn_comments');S.l=1;render(first);drawC();return}
+ if(!SB){S.ranges=LS('tn_ranges');S.tasks=LS('tn_tasks').filter(x=>!(dys(x.due)<=-15));SV('tn_tasks',S.tasks);S.news=LS('tn_news');S.events=LS('tn_events');CMT=LS('tn_comments');S.l=1;render(first);drawC();return}
  if(first)api('/rest/v1/rpc/purge_old_tasks',{method:'POST',headers:JH,body:'{}'}).catch(()=>{});
- try{const [a,b,c,ev,t]=await Promise.all([...['ranges','tasks','news'].map(x=>api('/rest/v1/'+x+'?select=*')),api('/rest/v1/events?select=*').catch(()=>[]),api('/rest/v1/comments?select=*&parent_id=is.null&order=pinned.desc,ts.desc&limit='+(CN+1)).catch(()=>api('/rest/v1/comments?select=*&parent_id=is.null&order=ts.desc&limit='+(CN+1)))]);HM=t.length>CN;const tp=t.slice(0,CN),rp=tp.length?await api('/rest/v1/comments?select=*&order=ts.asc&parent_id=in.('+tp.map(x=>x.id).join(',')+')'):[];S.ranges=a;S.tasks=b.filter(x=>!(dys(x.due)<=-3));S.news=c;S.events=ev;CMT=[...tp,...rp];S.l=1;render(first);drawC()}catch(e){S.l=1;render(first);toast('データを読み込めませんでした')}}
-load(1);$('#ft').textContent='🧭 たちこくナビ v4.4.0 ・ '+(SB?'☁ 共有モード':'💾 デモモード（この端末のみ保存・Supabase未設定）');
+ try{const [a,b,c,ev,t]=await Promise.all([...['ranges','tasks','news'].map(x=>api('/rest/v1/'+x+'?select=*')),api('/rest/v1/events?select=*').catch(()=>[]),api('/rest/v1/comments?select=*&parent_id=is.null&order=pinned.desc,ts.desc&limit='+(CN+1)).catch(()=>api('/rest/v1/comments?select=*&parent_id=is.null&order=ts.desc&limit='+(CN+1)))]);HM=t.length>CN;const tp=t.slice(0,CN),rp=tp.length?await api('/rest/v1/comments?select=*&order=ts.asc&parent_id=in.('+tp.map(x=>x.id).join(',')+')'):[];S.ranges=a;S.tasks=b.filter(x=>!(dys(x.due)<=-15));S.news=c;S.events=ev;CMT=[...tp,...rp];S.l=1;render(first);drawC()}catch(e){S.l=1;render(first);toast('データを読み込めませんでした')}}
+load(1);$('#ft').textContent=(SB?'':'💾 デモモード（この端末のみ保存・Supabase未設定）');
 if(SB)setInterval(()=>{if(!document.hidden)load()},60000);
 async function dl(o){try{const b=await (await fetch(o.url)).blob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=o.fn||'file.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('⬇ 保存しました')}catch(e){window.open(o.url,'_blank')}}
 /* ---- render ---- */
@@ -319,12 +305,12 @@ function drawCD(){const up=S.events.filter(x=>x.date&&dys(x.end_date||x.date)>=0
 $('#cdn').innerHTML=pk.map(([k,x])=>{if(!x)return`<div class="cdc" style="--h:${hue(k)}"><small>${E(k)}まで</small><div class="n" style="font-size:20px;line-height:2">未登録</div><p>日程が登録されると表示されます</p></div>`;const d=dys(x.date),run=d<=0;return`<div class="cdc${!run&&d<=7?' soon':''}" style="--h:${hue(k)}"><small>${E(k)}${run?'':'まで あと'}</small><div class="n">${run?(d==0?'今日！':'実施中！'):'<span class="cn" data-n="'+d+'">0</span><i>日</i>'}</div><p>${E(x.title)}<br>${fd(x.date)}${x.end_date&&x.end_date!=x.date?' 〜':''}</p></div>`}).join('');document.querySelectorAll('.cn').forEach(e=>cnt(e,+e.dataset.n))}
 function cnt(el,n){const f=+el.textContent||0,s=performance.now();(function u(t){const k=Math.min(1,(t-s)/700);el.textContent=Math.round(f+(n-f)*k);if(k<1)requestAnimationFrame(u)})(s)}
 function card(x,i,a){const R=tab=='ranges',N=tab=='news',V=tab=='events',h=hue(V?x.kind:N?x.cat:R?x.exam:x.subject),pre=`<article class="card${a?'':' in sx'}" style="--h:${h};--i:${i}" data-id="${x.id}">`;
-const fl=`<div class="ac">${x.url?`<button data-dl="${x.id}">⬇ ダウンロード</button><a href="${E(x.url)}" target="_blank" rel="noopener">👁 開く</a>`:''}</div>`;
+const fl=`<div class="ac">${x.url?`<button data-dl="${x.id}">⬇ ダウンロード</button><a href="${E(x.url)}" target="_blank" rel="noopener">👁 開く</a>`:''}<button class="rpt" data-rpt="${x.id}" title="間違い・不適切な内容を報告">🚩 報告</button></div>`;
 if(V){const d=dys(x.date),de=dys(x.end_date||x.date),lb=d>0?`あと${d}日`:de>=0?(d==0&&de==0?'今日！':'実施中！'):'終了';return pre.replace('class="card','class="card'+(de<0?' over':d>=0&&d<=7?' hot':''))+`<span class="badge">${E(x.kind)}</span><h3>${E(x.title)}</h3><div class="cd">⏳ ${lb}</div><p>📅 ${fd(x.date)}${x.end_date&&x.end_date!=x.date?' 〜 '+fd(x.end_date):''}</p>${x.note?`<p>${E(x.note)}</p>`:''}${ttHTML(x)}`+fl+'</article>'}
 if(N)return pre+`<span class="badge">${x.pin?'📌 ':''}${E(x.cat)}</span><h3>${E(x.title)}</h3><p style="white-space:pre-wrap">${E(x.detail)}</p><small>🗓 ${fd(x.date)}</small>`+fl+'</article>';
 if(R)return pre+`<span class="badge">${E(x.exam)}</span><h3>${E(x.title)}</h3>${x.date?`<p>🗓 試験日：${fd(x.date)}</p>`:''}${x.note?`<p>${E(x.note)}</p>`:''}<small>更新：${fd(x.updated||0)}</small>${fl}</article>`;
 const d=dys(x.due),dn=DN.has(x.id),lb=d<0?`${-d}日超過`:d==0?'今日まで！':d==1?'明日まで':`あと${d}日`;
-return pre.replace('class="card','class="card'+(dn?' dn':d<0?' over':d<=1?' hot':'')).replace('class="card',`class="card`)+`<span class="badge">${E(x.subject)}</span><h3>${E(x.title)}</h3><div class="cd">⏳ ${lb}</div>${d<0?`<small>🗑 ${3+d}日後に自動削除されます</small>`:''}<div class="bar"><i style="--w:${Math.max(4,Math.min(100,100-d/14*100))}%"></i></div><p>📅 期限：${fd(x.due)}</p>${x.detail?`<p>${E(x.detail)}</p>`:''}<label class="ck"><input type="checkbox" data-ck="${x.id}" ${dn?'checked':''}>完了した</label>${fl}</article>`}
+return pre.replace('class="card','class="card'+(dn?' dn':d<0?' over':d<=1?' hot':'')).replace('class="card',`class="card`)+`<span class="badge">${E(x.subject)}</span><h3>${E(x.title)}</h3><div class="cd">⏳ ${lb}</div>${d<0?`<small>🗑 ${15+d}日後に自動削除されます</small>`:''}<div class="bar"><i style="--w:${Math.max(4,Math.min(100,100-d/14*100))}%"></i></div><p>📅 期限：${fd(x.due)}</p>${x.detail?`<p>${E(x.detail)}</p>`:''}<label class="ck"><input type="checkbox" data-ck="${x.id}" ${dn?'checked':''}>完了した</label>${fl}</article>`}
 function render(a){const R=tab=='ranges',k=x=>tab=='events'?x.kind:tab=='news'?x.cat:R?x.exam:x.subject,all=S[tab],q=$('#q').value.trim().toLowerCase();
 if(flt&&!all.some(x=>k(x)==flt))flt='';
 $('#chips').innerHTML=['',...new Set(all.map(k))].map(c=>`<button class="chip${c==flt?' on':''}" data-f="${E(c)}">${c?E(c):'すべて'}</button>`).join('');
@@ -349,7 +335,7 @@ $('#chips').onclick=e=>{const b=e.target.closest('.chip');if(b){flt=b.dataset.f;
 const G=$('#grid');
 G.onmousemove=e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--rx',(.5-y)*10+'deg');c.style.setProperty('--ry',(x-.5)*12+'deg');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')};
 G.onmouseout=e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget)){c.style.removeProperty('--rx');c.style.removeProperty('--ry')}};
-G.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const f=id=>S[tab].find(x=>x.id==id);
+G.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const f=id=>S[tab].find(x=>x.id==id);if(b.dataset.rpt){const x=f(b.dataset.rpt);if(x)rpForm(({ranges:'range',tasks:'task',news:'news',events:'event'})[tab],x.id,x.title);return}
 if(b.dataset.dl)dl(f(b.dataset.dl));};
 G.onchange=e=>{const id=e.target.dataset.ck;if(!id)return;if(e.target.checked){DN.add(id);const r=e.target.getBoundingClientRect();toast('✅ えらい！1つ完了')}else DN.delete(id);SV('tn_done',[...DN]);render()};
 /* ---- theme, keys, easter eggs ---- */
@@ -373,9 +359,9 @@ function ngA(P,wc){const t=P.s;for(const w of NGA){const n=w.length;if(!wc){let 
 function ngHit(s){s=String(s||'');const P=prep(s,0);return NGBS.has(P.s)||NGBR.some(r=>r.test(nf(s)))||ngA(P,0)||ngA(prep(s,1),1)?true:false}
 /*NG-END*/
 
-function cardC(c,rp){return `<div class="ci${rp?' rp':''}${c.pinned?' pin':''}"><b>${E(!c.admin&&resv(c.name)?'名無しさん':c.name)}</b>${c.admin?'<span class="vf">✅ 認証済み</span>':''}${c.pinned?'<span class="vf" style="color:var(--b);border-color:var(--b)">📌 固定</span>':''}${Date.now()-(+c.ts)<64800000?'<span class="vf" style="color:var(--c);border-color:var(--c)">🆕 新規</span>':''} <small>${new Date(+c.ts).toLocaleString('ja-JP')}</small><p style="white-space:pre-wrap">${E(c.text)}</p><button class="lk${LKL.has(c.id)?' on':''}" data-lk="${E(c.id)}">👍 ${c.likes||0}</button> <button class="lk" data-rp="${E(c.id)}">↩ 返信</button> </div>`}
+function cardC(c,rp){return `<div class="ci${rp?' rp':''}${c.pinned?' pin':''}"><b>${E(!c.admin&&resv(c.name)?'名無しさん':c.name)}</b>${c.admin?'<span class="vf">✅ 認証済み</span>':''}${c.pinned?'<span class="vf" style="color:var(--b);border-color:var(--b)">📌 固定</span>':''}${Date.now()-(+c.ts)<64800000?'<span class="vf" style="color:var(--c);border-color:var(--c)">🆕 新規</span>':''} <small>${new Date(+c.ts).toLocaleString('ja-JP')}</small><p style="white-space:pre-wrap">${E(c.text)}</p><div class="cab"><button class="lk${LKL.has(c.id)?' on':''}" data-lk="${E(c.id)}">👍 ${c.likes||0}</button> <button class="lk" data-rp="${E(c.id)}">↩ 返信</button> <button class="lk rpc" data-rpc="${E(c.id)}" title="不適切な投稿を報告">🚩 報告</button></div></div>`}
 function drawC(){let tp=CMT.filter(c=>!c.parent_id).sort((a,b)=>(!!b.pinned-!!a.pinned)||b.ts-a.ts),more=HM;if(!SB){more=tp.length>CN;tp=tp.slice(0,CN)}
-$('#cl').innerHTML=(tp.length?tp.map(c=>cardC(c)+CMT.filter(r=>r.parent_id==c.id).sort((a,b)=>a.ts-b.ts).map(r=>cardC(r,1)).join('')).join(''):'<p class="empty" style="padding:20px">まだコメントはありません。最初の1件を書いてみよう！</p>')+(more?'<p style="text-align:center;margin-top:14px"><button class="btn g" id="more">⬇ もっと見る（20件ずつ）</button></p>':'')}
+$('#cl').innerHTML=(tp.length?tp.map(c=>cardC(c)+rpl(c)).join(''):'<p class="empty" style="padding:20px">まだコメントはありません。最初の1件を書いてみよう！</p>')+(more?'<p style="text-align:center;margin-top:14px"><button class="btn g" id="more">⬇ もっと見る（20件ずつ）</button></p>':'')}
 function setRT(c){RT=c?{id:c.parent_id||c.id,name:c.name,pre:c.parent_id?'@'+c.name+' ':''}:null;const b=$('#rpl');b.hidden=!RT;if(!RT)b.innerHTML='';if(RT){b.innerHTML=`<span>↩ 「${E(RT.name)}」に返信中</span><button class="lk" id="rx">✕ やめる</button>`;if(RT.pre&&!$('#ct').value)$('#ct').value=RT.pre;$('.cmf').scrollIntoView({behavior:'smooth',block:'center'});$('#ct').focus()}}
 $('#rpl').onclick=e=>{if(e.target.id=='rx')setRT(null)};
 $('#cs').onclick=async()=>{if($('#hp').value)return;if(Date.now()-T_LOAD<3000)return toast('もう少し待ってから投稿してね');const t=$('#ct').value.trim();if(!t)return toast('コメントを入力してね');if(Date.now()-lastP<15000)return toast('少し待ってから投稿してね');
@@ -383,11 +369,29 @@ const nm=($('#cn').value.trim()||'名無しさん').slice(0,20),adm=nrm(nm)=='�
 if(resv(nm)&&!(AD&&adm))return toast('その名前は使えません（「管理人」など運営を思わせる名前は予約されています）');
 if(ngHit(nm)||ngHit(t))return toast('使えない言葉が含まれています。書き直してね');
 const it={id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:nm,text:t.slice(0,200),ts:Date.now(),likes:0,admin:!!(AD&&adm),parent_id:RT?RT.id:null};
-try{if(SB){await api('/rest/v1/comments',{method:'POST',headers:{...JH,Prefer:'return=minimal'},body:JSON.stringify(it)});await load()}else{CMT.push(it);SV('tn_comments',CMT);drawC()}$('#ct').value='';setRT(null);lastP=Date.now();toast('💬 投稿しました！')}catch(e){fail(e,'投稿できませんでした')}};
-$('#cl').onclick=async e=>{if(e.target.id=='more'){CN+=20;load();return}
+try{let st='ok';$('#cs').disabled=true;if(SB){await api('/rest/v1/comments',{method:'POST',headers:{...JH,Prefer:'return=minimal'},body:JSON.stringify(it)});st=AD?'ok':await modr(it.id);if(it.parent_id){OPN.add(it.parent_id);saveOpn()}await load()}else{CMT.push(it);SV('tn_comments',CMT);if(it.parent_id){OPN.add(it.parent_id);saveOpn()}drawC()}$('#ct').value='';setRT(null);lastP=Date.now();toast(st=='ok'?'💬 投稿しました！':st=='review'?'⚠ 不適切な可能性があるため、管理者の確認後に表示されます':'💬 投稿しました（確認ができ次第、表示されます）')}catch(e){fail(e,'投稿できませんでした')}$('#cs').disabled=false};
+$('#cl').onclick=async e=>{if(e.target.id=='more'){CN+=20;load();return}const tg=e.target.closest('[data-tg]');if(tg){const id=tg.dataset.tg;OPN.has(id)?OPN.delete(id):OPN.add(id);saveOpn();drawC();return}const rc=e.target.closest('[data-rpc]');if(rc){const c=CMT.find(x=>x.id==rc.dataset.rpc);if(c)rpForm('comment',c.id,c.text);return}
 const r=e.target.closest('[data-rp]');if(r){const c=CMT.find(x=>x.id==r.dataset.rp);if(c)setRT(c);return}
 const k=e.target.closest('[data-lk]');if(k){const id=k.dataset.lk,on=!LKL.has(id),c=CMT.find(x=>x.id==id);try{if(SB)await api('/rest/v1/rpc/like_comment',{method:'POST',headers:JH,body:JSON.stringify({cid:id,d:on?1:-1})});on?LKL.add(id):LKL.delete(id);if(c)c.likes=Math.max(0,(c.likes||0)+(on?1:-1));SV('tn_likes',[...LKL]);if(!SB)SV('tn_comments',CMT);drawC()}catch(x){fail(x,'👍できませんでした')}return}
 };
+const md=h=>{$('#bx').innerHTML=h;$('#md').hidden=false},cl=()=>$('#md').hidden=true;
+$('#md').onclick=e=>{if(e.target.id=='md'||e.target.dataset.x!=null)cl()};
+/* ---- v5: 報告 / 返信の折りたたみ / ニックネーム保存 / 自動審査 ---- */
+const saveOpn=()=>SV('tn_open',[...OPN].slice(-300));
+const NK='tn_nick',nkGet=()=>{try{return localStorage.getItem(NK)||''}catch(e){return''}},nkSet=v=>{try{v?localStorage.setItem(NK,v):localStorage.removeItem(NK)}catch(e){}};
+{const n0=nkGet();if(n0&&!resv(n0))$('#cn').value=n0;$('#cn').addEventListener('input',()=>{const v=$('#cn').value.trim();if(!resv(v))nkSet(v)})}
+const RK={comment:'コメント',range:'範囲表',task:'課題',news:'お知らせ',event:'日程'},RR={comment:['不適切な内容（暴言・差別・性的など）','個人情報が書かれている','誹謗中傷・いじめ','スパム・宣伝','その他'],other:['内容の間違い','古い情報・更新漏れ','ファイルが開けない・ダウンロードできない','その他']};
+function rpForm(kind,id,title){
+ if(RPT.has(kind+':'+id))return toast('すでに報告済みです。ありがとうございます');
+ md(`<h2>🚩 報告する</h2><p style="font-size:13px;color:var(--mut)">${RK[kind]}：「${E(String(title).slice(0,40))}」</p><label>理由<select id="rr">${RR[kind=='comment'?'comment':'other'].map(r=>`<option>${E(r)}</option>`).join('')}</select></label><label>くわしく（任意・200字まで／個人情報は書かないでね）<textarea id="rd" maxlength="200"></textarea></label><div class="row"><button class="btn" id="rs">送信</button><button class="btn g" data-x>キャンセル</button></div>`);
+ $('#rs').onclick=async()=>{
+  if(Date.now()-lastR<8000)return toast('少し待ってから送信してね');
+  const o={kind,target_id:String(id).slice(0,80),target_title:String(title).slice(0,200),reason:$('#rr').value,detail:$('#rd').value.trim().slice(0,200)};
+  try{if(SB)await api('/rest/v1/reports',{method:'POST',headers:{...JH,Prefer:'return=minimal'},body:JSON.stringify(o)});else{const L=LS('tn_reports');L.push({...o,id:'r'+Date.now().toString(36),created_at:new Date().toISOString(),resolved:false});SV('tn_reports',L)}
+   lastR=Date.now();RPT.add(kind+':'+id);SV('tn_rpt',[...RPT]);cl();toast('🚩 報告しました。ご協力ありがとうございます')}catch(e){fail(e,'報告できませんでした')}};
+}
+function rpl(c){const k=CMT.filter(r=>r.parent_id==c.id).sort((a,b)=>a.ts-b.ts);if(!k.length)return'';const o=OPN.has(c.id);return `<div class="rtg"><button class="lk" data-tg="${E(c.id)}" aria-expanded="${o}">${o?'▲ 返信を閉じる':`▼ すべての返信を見る（${k.length}件）`}</button></div>`+(o?k.map(r=>cardC(r,1)).join(''):'')}
+async function modr(id){try{const r=await fetch(SB_URL+'/functions/v1/moderate',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+(SB_FN_KEY||SB_KEY)},body:JSON.stringify({id})});const j=await r.json();return j.status||'pending'}catch(e){return'pending'}}
 /* ---- about page routing ---- */
 const hh=()=>document.documentElement.style.setProperty('--hh',$('header').offsetHeight+'px');hh();addEventListener('resize',hh);document.fonts&&document.fonts.ready.then(hh);
 $('#cmj').onclick=()=>{const ab=isAb();if(ab)location.hash='home';setTimeout(()=>$('#cm').scrollIntoView({behavior:'smooth',block:'start'}),ab?250:0)};
