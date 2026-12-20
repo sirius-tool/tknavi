@@ -177,6 +177,18 @@ main{padding:10px 12px 90px}
 #mq{display:none;margin-top:40px}.adm-on #mq{display:block}#mq h2{font-size:22px;margin-bottom:6px}
 #mq details{margin-top:10px;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:10px 14px}#mq summary{cursor:pointer;font-weight:700}
 .ci.rv{border-color:#e11}
+
+.wxc{background:#fff;border:1px solid var(--bd);border-radius:18px;overflow:hidden;margin-top:14px}
+#wxf{display:block;width:100%;height:520px;border:0;background:#fff}
+.wxn{color:var(--mut);font-size:12px;margin:10px 4px 0}
+button.pvb{font:inherit;font-weight:900;text-align:left;cursor:pointer;width:100%}
+#pvm{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.84)}
+.pvm-in{position:relative;width:min(960px,100%)}
+#pvp{display:block;width:100%;max-height:80vh;aspect-ratio:16/9;border-radius:14px;background:#000}
+#pvx{position:absolute;right:0;top:-46px;width:38px;height:38px;border-radius:99px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font-size:18px;cursor:pointer}
+#pvx:hover{background:var(--b)}
+@media(max-width:400px){.tabs{gap:2px;padding:4px}.tabs button{font-size:11px;padding:8px 0}}
+@media(max-width:340px){.tabs button{font-size:10px}}
 </style>
 </head>
 <body>
@@ -188,7 +200,7 @@ main{padding:10px 12px 90px}
   <div class="hb"><button id="cmj" title="コメント欄へ移動">💬 コメント欄へ</button><button id="th" title="テーマ切替">🌓</button><button id="abt">ℹ️ 当サイトについて</button><button id="lock">🔒 管理</button></div>
 </header>
 <main id="home">
-  <div class="tbw"><nav class="tabs" id="tabs"><i id="ind"></i><button class="on" data-t="ranges">📄 範囲表</button><button data-t="tasks">📝 課題</button><button data-t="news">📢 お知らせ<span class="x">・ニュース</span></button><button data-t="events">📅 日程</button></nav></div>
+  <div class="tbw"><nav class="tabs" id="tabs"><i id="ind"></i><button class="on" data-t="ranges">📄 範囲表</button><button data-t="tasks">📝 課題</button><button data-t="news">📢 お知らせ<span class="x">・ニュース</span></button><button data-t="events">📅 日程</button><button data-t="weather">🌤 天気予報</button></nav></div>
   <section class="hero">
     <div><h1>たちこくナビ</h1><p class="tw" id="tw"></p></div>
     <div class="stats">
@@ -201,9 +213,34 @@ main{padding:10px 12px 90px}
   <section class="cdn" id="cdn"></section>
   <div id="nb" class="nbn"></div>
   <div class="tkw"><div class="tk" id="tk"></div></div>
-  <div class="sbw"><p class="osn">STUDIXとたちこくナビneoはオープンソース（STUDIX: <a href="https://github.com/sirius-tool/studix" target="_blank" rel="noopener">github.com/sirius-tool/studix</a>）であり、管理者に学習情報等が抜き取られる心配は一切ございません。ご安心ください。</p><div class="sbnrow"><a class="sbn" href="https://sirius-tool.github.io/studix" target="_blank" rel="noopener">📚 学習管理アプリ「STUDIX」も是非ご利用ください！ →</a><a class="sbn" href="https://sirius-tool.github.io/tknavi-neo" target="_blank" rel="noopener">📝 考査の練習問題解くならたちこくナビneo! →</a></div><div class="pvr"><a class="pvb" href="promo-navi.html" target="_blank" rel="noopener"><span class="ic">🎬</span><span>たちこくナビ プロモーションビデオはこちら<small>約45秒でわかる、たちこくナビ</small></span><span class="arw">→</span></a><a class="pvb" href="promo.html" target="_blank" rel="noopener"><span class="ic">🎬</span><span>たちこくコミュニティ プロモーションビデオはこちら<small>30秒でわかる、みんなの広場</small></span><span class="arw">→</span></a></div></div>
+  <div class="sbw"><p class="osn">STUDIXとたちこくナビneoはオープンソース（STUDIX: <a href="https://github.com/sirius-tool/studix" target="_blank" rel="noopener">github.com/sirius-tool/studix</a>）であり、管理者に学習情報等が抜き取られる心配は一切ございません。ご安心ください。</p><div class="sbnrow"><a class="sbn" href="https://sirius-tool.github.io/studix" target="_blank" rel="noopener">📚 学習管理アプリ「STUDIX」も是非ご利用ください！ →</a><a class="sbn" href="https://sirius-tool.github.io/tknavi-neo" target="_blank" rel="noopener">📝 考査の練習問題解くならたちこくナビneo! →</a></div><div class="pvr"><a class="pvb" href="promo-navi.html" target="_blank" rel="noopener"><span class="ic">🎬</span><span>たちこくナビ プロモーションビデオはこちら<small>約45秒でわかる、たちこくナビ</small></span><span class="arw">→</span></a><a class="pvb" href="promo.html" target="_blank" rel="noopener"><span class="ic">🎬</span><span>たちこくコミュニティ プロモーションビデオはこちら<small>30秒でわかる、みんなの広場</small></span><span class="arw">→</span></a><button type="button" class="pvb" id="pvv"><span class="ic">🎥</span><span>実写版たちこくナビプロモーションビデオはこちら<small>約2分でわかる、実写版たちこくナビ</small></span><span class="arw">▶</span></button></div></div>
     <div class="tools"><input id="q" placeholder="🔍 検索（/ キーで移動）"><div id="chips" style="display:contents"></div></div>
   <div class="grid" id="grid"></div>
+<section id="wxp" hidden><div class="wxc"><iframe id="wxf" title="東京都立川市曙町の天気予報" scrolling="no"></iframe></div><p class="wxn" id="wxl">🌤 天気予報を読み込み中…</p><p class="wxn">📍 東京都立川市曙町の天気予報（30分ごとに自動更新）</p></section>
+<template id="wxsrc">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/weather-icons/2.0.12/css/weather-icons.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/weather-icons/2.0.12/css/weather-icons-wind.css">
+<style id="wx-mobile-reset">.w_bg{width:100%;max-width:100%;margin:0;padding:0}.w_bg *{box-sizing:border-box}@media (max-width:480px){.w_bg,#weather-wrapper{width:100%;max-width:100%;margin:0;padding:0}}</style>
+<link rel="stylesheet" href="https://senetwork.co.jp/wp-content/themes/swell_child/assets/css/page-common.css?v=20250812g">
+<style>.w_bg .pc-root .wx-head{background:#ccf2f6;border-radius:8px;padding:12px;}.w_bg .pc-root .pc-today{background:#ccf2f6;}.w_bg .tenki-mobile{padding-top:12px;}.w_bg .tenki-mobile .tm-head{display:block;text-align:center;font-weight:700;padding:10px 12px;margin:-12px -12px 6px -12px;border-radius:8px 8px 0 0;background:#ccf2f6;}.w_bg .wx-icon img,.w_bg .wx-card-ic img{filter:none !important;-webkit-filter:none !important}</style>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js" charset="utf-8"></script>
+<script charset="utf-8">(function(){
+  window.weather_value = 7;
+  window.lat = 35.6991763;
+  window.lon = 139.410881;
+  window.inputText1_b64 = "5p2x5Lqs6YO956uL5bed5biC5puZ55S6";
+  window.weatherOptions = {
+    showTempMax:true, showTempMin:true, showTempDay:true,
+    showWind:true, showWindDir:true, showPop:true,
+    showPrecip:true, showSnow:true,
+    lang:"ja", units:"metric", refreshMinutes:30,
+    apiBase:"https://senetwork.co.jp/wp-json/tenki/v1/onecall", mobileBreakpoint:600, iconSet:"owm"
+  };
+  window.__TENKI_ICON_BASE__ = "https://senetwork.co.jp/wp-content/themes/swell_child/assets/icons/weather";
+})();</script>
+<script src="https://senetwork.co.jp/wp-content/themes/swell_child/assets/js/page-common.js?v=20250812g" charset="utf-8"></script>
+<div class="w_bg"><div data-weather-root id="weather-wrapper"></div></div>
+</template>
 <section id="mq"></section>
 <section id="cm"><h2>💬 みんなのコメント（荒らさないでね）</h2><div class="cmf"><div id="rpl" class="rpb" hidden></div><input id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;opacity:0"><input id="cn" maxlength="20" placeholder="ニックネーム（任意・20字まで）"><textarea id="ct" maxlength="200" placeholder="コメントを書く…（200字まで。個人情報や誹謗中傷は書かないでね）"></textarea><button class="btn" id="cs">投稿する</button></div><div id="cl"></div></section>
 </main>
@@ -234,16 +271,22 @@ main{padding:10px 12px 90px}
   <li>不正アクセス対策のため、コメント投稿時のIPアドレスを、管理者だけが見られる形で記録しています。不正アクセスには断固とした対応を取ります。</li>
   </ul>
   <h2>お問い合わせ</h2>
-  <p>不具合やご要望は、管理者に直接お伝えください。コメント欄への書き込みでも、意見を受け付けています。</p>
+  <p><a class="btn" href="https://sirius-tool.github.io/official" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">💌 ご意見・ご要望・不具合のご報告等はこちらまで</a></p>
+  <p>コメント欄への書き込みでも、意見を受け付けています。</p>
   <h2>おすすめ：STUDIX・たちこくナビneo</h2>
   <p>学習管理アプリ「STUDIX」と、考査の練習問題が解ける「たちこくナビneo」も、あわせてどうぞ。</p>
   <div class="sbw"><p class="osn">STUDIXとたちこくナビneoはオープンソース（STUDIX: <a href="https://github.com/sirius-tool/studix" target="_blank" rel="noopener">github.com/sirius-tool/studix</a>）であり、管理者に学習情報等が抜き取られる心配は一切ございません。ご安心ください。</p><div class="sbnrow"><a class="sbn" href="https://sirius-tool.github.io/studix" target="_blank" rel="noopener">📚 STUDIXを開く →</a><a class="sbn" href="https://sirius-tool.github.io/tknavi-neo" target="_blank" rel="noopener">📝 たちこくナビneoを開く →</a></div></div>
   <p style="margin-top:26px"><a class="btn" href="#home" style="display:inline-block;text-decoration:none">← ホームへ戻る</a></p>
 </main>
-<footer><p id="ft"></p><p>このサイトは検索しても出てきません。不具合・お問い合わせなどは管理者に直接お願いいたします。</p><p>@tachikoku-navi 2026- All right reserved.</p><p style="font-weight:700;color:var(--b)">不正アクセスには断固とした対応を取ります。</p>
+<footer><p id="ft"></p><p>このサイトは検索しても出てきません。</p><p><a class="btn" href="https://sirius-tool.github.io/official" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">💌 ご意見・ご要望・不具合のご報告等はこちらまで</a></p><p>@tachikoku-navi 2026- All right reserved.</p><p style="font-weight:700;color:var(--b)">不正アクセスには断固とした対応を取ります。</p>
   
 <details class="vh"><summary>バージョン履歴</summary><ul>
+<li>2026-12-20　v5.0.1</li>
+<li>2026-12-20　v5.0.0</li>
+<li>2026-12-06　v4.6.0</li>
+<li>2026-12-02　v4.5.0</li>
 <li>2026-11-28　v4.4.0</li>
+<li>2026-11-28　v4.3.0</li>
 <li>2026-11-27　v4.2.0</li>
 <li>2026-11-26　v4.1.0</li>
 <li>2026-11-26　v4.0.0</li>
@@ -263,6 +306,7 @@ main{padding:10px 12px 90px}
 </ul></details></footer>
 <div id="fab"><span>🔓 管理者</span><button class="btn" data-add="ranges">＋範囲表</button><button class="btn" data-add="tasks">＋課題</button><button class="btn" data-add="news">＋お知らせ</button><button class="btn" data-add="events">＋日程</button><button class="btn g" id="out">ログアウト</button></div>
 <div class="md" id="md" hidden><div class="box" id="bx"></div></div>
+<div id="pvm" hidden role="dialog" aria-modal="true" aria-label="実写版たちこくナビ プロモーションビデオ"><div class="pvm-in"><button type="button" id="pvx" aria-label="閉じる">✕</button><video id="pvp" controls playsinline preload="none"></video></div></div>
 <div id="toast"></div>
 <button id="totop" title="一番上に戻る">⬆</button>
 <script>
@@ -306,7 +350,7 @@ async function load(first){
  if(!SB){S.ranges=LS('tn_ranges');S.tasks=LS('tn_tasks').filter(x=>!(dys(x.due)<=-15));SV('tn_tasks',S.tasks);S.news=LS('tn_news');S.events=LS('tn_events');CMT=LS('tn_comments');S.l=1;render(first);drawC();return}
  if(first)api('/rest/v1/rpc/purge_old_tasks',{method:'POST',headers:JH,body:'{}'}).catch(()=>{});
  try{const [a,b,c,ev,t]=await Promise.all([...['ranges','tasks','news'].map(x=>api('/rest/v1/'+x+'?select=*')),api('/rest/v1/events?select=*').catch(()=>[]),api('/rest/v1/comments?select=*&parent_id=is.null&order=pinned.desc,ts.desc&limit='+(CN+1)).catch(()=>api('/rest/v1/comments?select=*&parent_id=is.null&order=ts.desc&limit='+(CN+1)))]);HM=t.length>CN;const tp=t.slice(0,CN),rp=tp.length?await api('/rest/v1/comments?select=*&order=ts.asc&parent_id=in.('+tp.map(x=>x.id).join(',')+')'):[];S.ranges=a;S.tasks=b.filter(x=>!(dys(x.due)<=-15));if(AD&&TOK)b.filter(x=>dys(x.due)<=-15).forEach(x=>api('/rest/v1/tasks?id=eq.'+encodeURIComponent(x.id),{method:'DELETE'}).then(()=>delF(x.url)).catch(()=>{}));S.news=c;S.events=ev;CMT=[...tp,...rp];IPM={};if(AD&&TOK&&CMT.length){try{(await api('/rest/v1/comment_ips?select=comment_id,ip&comment_id=in.('+CMT.map(x=>x.id).join(',')+')')).forEach(x=>IPM[x.comment_id]=x.ip)}catch(e){}}S.l=1;render(first);drawC();loadMQ()}catch(e){S.l=1;render(first);toast('データを読み込めませんでした')}}
-load(1);$('#ft').textContent='🧭 たちこくナビ v4.4.0 ・ '+(SB?'☁ 共有モード':'💾 デモモード（この端末のみ保存・Supabase未設定）');
+load(1);$('#ft').textContent='🧭 たちこくナビ v5.0.1 ・ '+(SB?'☁ 共有モード':'💾 デモモード（この端末のみ保存・Supabase未設定）');
 if(SB)setInterval(()=>{if($('#md').hidden&&!document.hidden)load()},60000);
 const delF=u=>{const p=(u||'').split('/public/files/')[1];if(p&&SB)api('/storage/v1/object/files/'+p,{method:'DELETE'}).catch(()=>{})};
 async function save(t,o,file){
@@ -325,7 +369,7 @@ if(N)return pre+`<span class="badge">${x.pin?'📌 ':''}${E(x.cat)}</span><h3>${
 if(R)return pre+`<span class="badge">${E(x.exam)}</span><h3>${E(x.title)}</h3>${x.date?`<p>🗓 試験日：${fd(x.date)}</p>`:''}${x.note?`<p>${E(x.note)}</p>`:''}<small>更新：${fd(x.updated||0)}</small>${fl}</article>`;
 const d=dys(x.due),dn=DN.has(x.id),lb=d<0?`${-d}日超過`:d==0?'今日まで！':d==1?'明日まで':`あと${d}日`;
 return pre.replace('class="card','class="card'+(dn?' dn':d<0?' over':d<=1?' hot':'')).replace('class="card',`class="card`)+`<span class="badge">${E(x.subject)}</span><h3>${E(x.title)}</h3><div class="cd">⏳ ${lb}</div>${d<0?`<small>🗑 ${15+d}日後に自動削除されます</small>`:''}<div class="bar"><i style="--w:${Math.max(4,Math.min(100,100-d/14*100))}%"></i></div><p>📅 期限：${fd(x.due)}</p>${x.detail?`<p>${E(x.detail)}</p>`:''}<label class="ck"><input type="checkbox" data-ck="${x.id}" ${dn?'checked':''}>完了した</label>${fl}</article>`}
-function render(a){const R=tab=='ranges',k=x=>tab=='events'?x.kind:tab=='news'?x.cat:R?x.exam:x.subject,all=S[tab],q=$('#q').value.trim().toLowerCase();
+function render(a){const R=tab=='ranges',k=x=>tab=='events'?x.kind:tab=='news'?x.cat:R?x.exam:x.subject,all=S[tab]||[],q=$('#q').value.trim().toLowerCase();
 if(flt&&!all.some(x=>k(x)==flt))flt='';
 $('#chips').innerHTML=['',...new Set(all.map(k))].map(c=>`<button class="chip${c==flt?' on':''}" data-f="${E(c)}">${c?E(c):'すべて'}</button>`).join('');
 let l=all.filter(x=>(!flt||k(x)==flt)&&[x.title,x.exam,x.subject,x.note,x.detail,x.kind,x.cat,ttTxt(x)].join(' ').toLowerCase().includes(q));
@@ -340,8 +384,22 @@ const tl=pend.sort((x,y)=>x.due<y.due?-1:1).slice(0,6).map(x=>{const d=dys(x.due
 const tx=(tl.length?tl:['🎉 いま期限が近い課題はありません','🧭 たちこくナビへようこそ']).join('</span><span>');$('#tk').innerHTML=`<span>${tx}</span>`.repeat(2).replace(/<\/span><span>/g,'</span><span>')}
 /* ---- tabs ---- */
 function ind(){const b=document.querySelector('.tabs .on'),i=$('#ind');i.style.left=b.offsetLeft+'px';i.style.width=b.offsetWidth+'px'}
-$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.t==tab)return;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));tab=b.dataset.t;flt='';$('#q').value='';ind();render(1)};
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.t==tab)return;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));tab=b.dataset.t;flt='';$('#q').value='';ind();render(1);wxShow()};
 setTimeout(ind,50);document.fonts&&document.fonts.ready.then(ind);
+/* ---- weather tab (embedded in an isolated iframe so jQuery / CSS can't clash with this page) ---- */
+let WXL=0;
+function wxShow(){const W=tab=='weather';$('.tools').hidden=W;$('#grid').hidden=W;$('#wxp').hidden=!W;if(W&&!WXL){WXL=1;wxLoad()}}
+function wxLoad(){const f=$('#wxf');
+ f.onload=()=>{$('#wxl').hidden=true;try{const d=f.contentDocument,fit=()=>{const h=d.body.scrollHeight;if(h>50&&Math.abs(f.offsetHeight-h)>2)f.style.height=h+'px'};fit();setInterval(()=>{if(!document.hidden)fit()},700)}catch(e){f.style.height='1100px'}};
+ f.srcdoc='<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;padding:0;background:#fff;color:#222;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}</style></head><body>'+$('#wxsrc').innerHTML+'</body></html>'}
+/* ---- promo video (live-action) modal ---- */
+const pvm=$('#pvm'),pvp=$('#pvp');
+function pvOpen(){pvm.hidden=false;document.body.style.overflow='hidden';pvp.src='media/tknavi-promotion.mp4';const p=pvp.play();if(p&&p.catch)p.catch(()=>{})}
+function pvClose(){pvp.pause();pvp.removeAttribute('src');pvp.load();pvm.hidden=true;document.body.style.overflow=''}
+pvp.onerror=()=>{if(!pvm.hidden)toast('動画を読み込めませんでした')};
+$('#pvv').onclick=pvOpen;$('#pvx').onclick=pvClose;pvm.onclick=e=>{if(e.target==pvm)pvClose()};
+addEventListener('keydown',e=>{if(e.key=='Escape'&&!pvm.hidden)pvClose()});
+
 $('#q').oninput=()=>render();
 $('#nb').onclick=()=>document.querySelector('[data-t="news"]').click();
 $('#chips').onclick=e=>{const b=e.target.closest('.chip');if(b){flt=b.dataset.f;render(1)}};

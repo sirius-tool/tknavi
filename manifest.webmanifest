@@ -1,0 +1,16 @@
+{
+  "name": "たちこくナビ",
+  "short_name": "たちこくナビ",
+  "description": "範囲表・課題・お知らせ・日程をまとめて確認できる、学校生活のナビゲーションサイト",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#060a1e",
+  "theme_color": "#060a1e",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
