@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>たちこくナビ</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23060a1e'/%3E%3Ccircle cx='50' cy='50' r='34' fill='none' stroke='%235ee7ff' stroke-width='6'/%3E%3Cpath d='M50 16L63 50H37Z' fill='%23ff6bd6'/%3E%3Cpath d='M50 84L63 50H37Z' fill='%235ee7ff'/%3E%3Ccircle cx='50' cy='50' r='5' fill='%23ffffff'/%3E%3C/svg%3E">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PHE7M92FX0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-PHE7M92FX0");</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -194,10 +197,10 @@ button.pvb{font:inherit;font-weight:900;text-align:left;cursor:pointer;width:100
 #pvx:hover{background:var(--b)}
 @media(max-width:400px){.tabs{gap:2px;padding:4px}.tabs button{font-size:11px;padding:8px 0}}
 @media(max-width:340px){.tabs button{font-size:10px}}
+#pushb.pon{color:var(--b);border-color:var(--b)}
 </style>
 </head>
 <body>
-<!--shinobi1--><script type="text/javascript" src="//xa.shinobi.jp/ufo/192403500"></script><noscript><a href="//xa.shinobi.jp/bin/gg?192403500" target="_blank"><img src="//xa.shinobi.jp/bin/ll?192403500" border="0"></a><br><span style="font-size:9px"><img style="margin:0;vertical-align:text-bottom;" src="//img.shinobi.jp/tadaima/fj.gif" width="19" height="11"> </span></noscript><!--shinobi2-->
 <!-- admax -->
 <script src="https://adm.shinobi.jp/s/c618aa652b637d755437f6b1d6fd7de3"></script>
 <!-- admax -->
@@ -205,7 +208,7 @@ button.pvb{font:inherit;font-weight:900;text-align:left;cursor:pointer;width:100
 <div id="splash"><div id="sc"></div><b>たちこくナビ</b><small id="sp">0%</small></div>
 <header>
   <div class="logo" id="logo"><span class="lg"></span><span>たちこく<em>ナビ</em></span></div>
-  <div class="hb"><button id="cmj" title="コメント欄へ移動">💬 コメント欄へ</button><button id="th" title="テーマ切替">🌓</button><button id="abt">ℹ️ 当サイトについて</button><button id="adl" title="管理画面へ" onclick="location.href='admin.html'">🔒 管理</button></div>
+  <div class="hb"><button id="cmj" title="コメント欄へ移動">💬 コメント欄へ</button><button id="th" title="テーマ切替">🌓</button><button id="pushb" title="新しいお知らせ・課題などを通知で受け取る">🔔 通知</button><button id="abt">ℹ️ 当サイトについて</button><button id="adl" title="管理画面へ" onclick="location.href='admin.html'">🔒 管理</button></div>
 </header>
 <main id="home">
   <div class="tbw"><nav class="tabs" id="tabs"><i id="ind"></i><button class="on" data-t="ranges">📄 範囲表</button><button data-t="tasks">📝 課題</button><button data-t="news">📢 お知らせ<span class="x">・ニュース</span></button><button data-t="events">📅 日程</button><button data-t="weather">🌤 天気予報</button></nav></div>
@@ -299,6 +302,7 @@ button.pvb{font:inherit;font-weight:900;text-align:left;cursor:pointer;width:100
 <script src="https://adm.shinobi.jp/s/dd1c81c89a0db725761bf01383af9a92"></script>
 <!-- admax -->
 <details class="vh"><summary>バージョン履歴</summary><ul>
+<li>2026-12-21　v5.1.0</li>
 <li>2026-12-20　v5.0.1</li>
 <li>2026-12-20　v5.0.0</li>
 <li>2026-12-06　v4.6.0</li>
@@ -366,7 +370,7 @@ async function load(first){
  if(!SB){S.ranges=LS('tn_ranges');S.tasks=LS('tn_tasks').filter(x=>!(dys(x.due)<=-15));SV('tn_tasks',S.tasks);S.news=LS('tn_news');S.events=LS('tn_events');CMT=LS('tn_comments');S.l=1;render(first);drawC();return}
  if(first)api('/rest/v1/rpc/purge_old_tasks',{method:'POST',headers:JH,body:'{}'}).catch(()=>{});
  try{const [a,b,c,ev,t]=await Promise.all([...['ranges','tasks','news'].map(x=>api('/rest/v1/'+x+'?select=*')),api('/rest/v1/events?select=*').catch(()=>[]),api('/rest/v1/comments?select=*&parent_id=is.null&order=pinned.desc,ts.desc&limit='+(CN+1)).catch(()=>api('/rest/v1/comments?select=*&parent_id=is.null&order=ts.desc&limit='+(CN+1)))]);HM=t.length>CN;const tp=t.slice(0,CN),rp=tp.length?await api('/rest/v1/comments?select=*&order=ts.asc&parent_id=in.('+tp.map(x=>x.id).join(',')+')'):[];S.ranges=a;S.tasks=b.filter(x=>!(dys(x.due)<=-15));S.news=c;S.events=ev;CMT=[...tp,...rp];S.l=1;render(first);drawC()}catch(e){S.l=1;render(first);toast('データを読み込めませんでした')}}
-load(1);$('#ft').textContent='🧭 たちこくナビ v5.0.1 ・ '+(SB?'☁ 共有モード':'💾 デモモード（この端末のみ保存・Supabase未設定）');
+load(1);$('#ft').textContent='🧭 たちこくナビ v5.1.0 ・ '+(SB?'☁ 共有モード':'💾 デモモード（この端末のみ保存・Supabase未設定）');
 if(SB)setInterval(()=>{if(!document.hidden)load()},60000);
 async function dl(o){try{const b=await (await fetch(o.url)).blob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=o.fn||'file.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('⬇ 保存しました')}catch(e){window.open(o.url,'_blank')}}
 /* ---- render ---- */
@@ -482,6 +486,38 @@ const tt_=$('#totop');addEventListener('scroll',()=>tt_.classList.toggle('show',
 const isAb=()=>location.hash=='#about';
 function route(){if(location.hash=='#privacy'){location.replace('privacy.html');return}if(location.hash=='#terms'){location.replace('terms.html');return}const a=isAb();$('#home').hidden=a;$('#ab').hidden=!a;$('#abt').textContent=a?'← ホームへ':'ℹ️ 当サイトについて';scrollTo(0,0);if(!a)setTimeout(ind,30)}
 addEventListener('hashchange',route);$('#abt').onclick=()=>{location.hash=isAb()?'home':'about'};route();
+</script>
+<script>
+/* ---- v5.1: プッシュ通知（Firebase Cloud Messaging） ---- */
+(()=>{
+const VER='13.0.0',KEY='tn_push',
+VAPID='BPocbEEtrRmsFZzEJ5KAefijq-DpAYvQkt9Rzl3bWTnhVX0u375cwIMI45OgXH7QPzTUdS3E9xchG_8YzWU64JA',
+CFG={apiKey:'AIzaSyDNNcmv5s-G27IkPlVkwaC1mTmss-YC6Tg',authDomain:'tknavi-32b5e.firebaseapp.com',projectId:'tknavi-32b5e',storageBucket:'tknavi-32b5e.firebasestorage.app',messagingSenderId:'306736978814',appId:'1:306736978814:web:83a318e6b0d3b8d837b12f'};
+const btn=$('#pushb'),
+IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
+STD=!!navigator.standalone||matchMedia('(display-mode: standalone)').matches,
+OK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window,
+on=()=>{try{return localStorage.getItem(KEY)=='1'}catch(e){return false}},
+flag=v=>{try{v?localStorage.setItem(KEY,'1'):localStorage.removeItem(KEY)}catch(e){}},
+live=()=>on()&&OK()&&Notification.permission=='granted',
+paint=()=>{const a=live();btn.textContent=a?'🔔 通知オン':'🔔 通知';btn.classList.toggle('pon',a)};
+let M=null,F=null;
+async function saveFid(fid){if(!SB)return;try{await fetch(SB_URL+'/rest/v1/push_fids',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({fid})})}catch(e){}}
+async function sdk(){if(M)return;const [a,m]=await Promise.all([import('https://www.gstatic.com/firebasejs/'+VER+'/firebase-app.js'),import('https://www.gstatic.com/firebasejs/'+VER+'/firebase-messaging.js')]);F=m;M=m.getMessaging(a.initializeApp(CFG));m.onRegistered(M,saveFid);m.onMessage(M,p=>{const n=p.notification||{};toast('🔔 '+(n.title||'')+(n.body?'　'+n.body:''))})}
+async function start(){await sdk();const reg=await navigator.serviceWorker.register('firebase-messaging-sw.js');await navigator.serviceWorker.ready;await F.register(M,{vapidKey:VAPID,serviceWorkerRegistration:reg})}
+const guide=()=>md('<h2>📱 iPhoneで通知を受け取るには</h2><ol><li>Safariでこのページを開き、下の共有ボタン（□に↑）をタップ</li><li>「ホーム画面に追加」を選ぶ</li><li>ホーム画面の「たちこくナビ」アイコンから開き直す</li><li>もう一度「🔔 通知」を押して、許可する</li></ol><p style="color:var(--mut);font-size:12px">※ iOS 16.4 以降が必要です。</p><div class="row"><button class="btn" data-x>閉じる</button></div>');
+async function enable(){
+ if(!OK()){IOS&&!STD?guide():toast('このブラウザは通知に対応していません');return}
+ if(Notification.permission=='denied'){toast('ブラウザの設定で、このサイトの「通知」を許可してください');return}
+ const p=await Notification.requestPermission();
+ if(p!='granted'){toast('通知は許可されませんでした');return}
+ await start();flag(1);paint();toast('✅ 通知をオンにしました。新しい情報が追加されると届きます')
+}
+function askOff(){md('<h2>🔔 通知をオフにしますか？</h2><p>オフにすると、新しいお知らせや課題の通知が届かなくなります。</p><div class="row"><button class="btn" id="pfo">オフにする</button><button class="btn g" data-x>キャンセル</button></div>');$('#pfo').onclick=async()=>{cl();try{await sdk();await F.unregister(M)}catch(e){}flag(0);paint();toast('🔕 通知をオフにしました')}}
+btn.onclick=()=>{if(live())askOff();else enable().catch(e=>{console.error(e);toast('通知をオンにできませんでした。時間をおいてお試しください')})};
+paint();
+if(on()&&OK()){if(Notification.permission=='granted')start().catch(()=>{});else{flag(0);paint()}}
+})();
 </script>
 <script src="https://ai-sensei.studix-app.workers.dev/embed.js" async></script>
 </body>
