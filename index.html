@@ -498,11 +498,11 @@ IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'
 STD=!!navigator.standalone||matchMedia('(display-mode: standalone)').matches,
 OK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window,
 on=()=>{try{return localStorage.getItem(KEY)=='1'}catch(e){return false}},
-flag=v=>{try{v?localStorage.setItem(KEY,'1'):localStorage.removeItem(KEY)}catch(e){}},
+flag=v=>{try{if(v)localStorage.setItem(KEY,'1');else{localStorage.removeItem(KEY);localStorage.removeItem('tn_fid');localStorage.removeItem('tn_fid_ok')}}catch(e){}},
 live=()=>on()&&OK()&&Notification.permission=='granted',
 paint=()=>{const a=live();btn.textContent=a?'🔔 通知オン':'🔔 通知';btn.classList.toggle('pon',a)};
 let M=null,F=null;
-async function saveFid(fid){if(!SB)return;try{await fetch(SB_URL+'/rest/v1/push_fids',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({fid})})}catch(e){}}
+async function saveFid(fid){if(!SB)return;try{localStorage.setItem('tn_fid',fid)}catch(e){}try{const r=await fetch(SB_URL+'/rest/v1/push_fids',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({fid})});if(r.ok)try{localStorage.setItem('tn_fid_ok',fid)}catch(e){}}catch(e){}}
 async function sdk(){if(M)return;const [a,m]=await Promise.all([import('https://www.gstatic.com/firebasejs/'+VER+'/firebase-app.js'),import('https://www.gstatic.com/firebasejs/'+VER+'/firebase-messaging.js')]);F=m;M=m.getMessaging(a.initializeApp(CFG));m.onRegistered(M,saveFid);m.onMessage(M,p=>{const n=p.notification||{};toast('🔔 '+(n.title||'')+(n.body?'　'+n.body:''))})}
 async function start(){await sdk();const reg=await navigator.serviceWorker.register('firebase-messaging-sw.js');await navigator.serviceWorker.ready;await F.register(M,{vapidKey:VAPID,serviceWorkerRegistration:reg})}
 const guide=()=>md('<h2>📱 iPhoneで通知を受け取るには</h2><ol><li>Safariでこのページを開き、下の共有ボタン（□に↑）をタップ</li><li>「ホーム画面に追加」を選ぶ</li><li>ホーム画面の「たちこくナビ」アイコンから開き直す</li><li>もう一度「🔔 通知」を押して、許可する</li></ol><p style="color:var(--mut);font-size:12px">※ iOS 16.4 以降が必要です。</p><div class="row"><button class="btn" data-x>閉じる</button></div>');
@@ -516,6 +516,7 @@ async function enable(){
 function askOff(){md('<h2>🔔 通知をオフにしますか？</h2><p>オフにすると、新しいお知らせや課題の通知が届かなくなります。</p><div class="row"><button class="btn" id="pfo">オフにする</button><button class="btn g" data-x>キャンセル</button></div>');$('#pfo').onclick=async()=>{cl();try{await sdk();await F.unregister(M)}catch(e){}flag(0);paint();toast('🔕 通知をオフにしました')}}
 btn.onclick=()=>{if(live())askOff();else enable().catch(e=>{console.error(e);toast('通知をオンにできませんでした。時間をおいてお試しください')})};
 paint();
+try{const f=localStorage.getItem('tn_fid');if(on()&&f&&localStorage.getItem('tn_fid_ok')!=f)saveFid(f)}catch(e){}
 if(on()&&OK()){if(Notification.permission=='granted')start().catch(()=>{});else{flag(0);paint()}}
 })();
 </script>
