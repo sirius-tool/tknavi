@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <title>雨雲レーダー</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://unpkg.com/maplibre-gl@2.4.0/dist/maplibre-gl.css" rel="stylesheet" />
+    <script src="https://unpkg.com/maplibre-gl@2.4.0/dist/maplibre-gl.js"></script>
+    <style>
+        html, body, #map { height: 100%; margin: 0; padding: 0; }
+        #time {
+            position: absolute; top: 10px; right: 10px; z-index: 1;
+            background: rgba(255, 255, 255, .92); color: #151a40;
+            padding: 6px 10px; border-radius: 8px;
+            font: 700 13px sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="map"></div>
+    <div id="time" role="status">雨雲を読み込み中…</div>
+    <script>
+        // 降水ナウキャスト（実況）の時刻一覧
+        const TIMES_URL = 'https://www.jma.go.jp/bosai/jmatile/data/nowc/targetTimes_N1.json';
+        const TACHIKAWA = [139.415, 35.699];
+        // 気象庁のタイルは偶数ズームのみ: [タイルのズーム, 表示する地図ズームの下限, 上限]
+        const LEVELS = [[4, 0, 4.5], [6, 4.5, 6.5], [8, 6.5, 8.5], [10, 8.5, 24]];
+        const label = document.getElementById('time');
+        let shown = '';
+
+        const map = new maplibregl.Map({
+            container: 'map',
+            center: TACHIKAWA,
+            zoom: 8,
+            minZoom: 4,
+            maxZoom: 14,
+            dragRotate: false,
+            pitchWithRotate: false,
+            // ページのスクロールを邪魔しないように、スマホは2本指で地図を動かす
+            cooperativeGestures: {
+                windowsHelpText: 'Ctrl キーを押しながらスクロールすると拡大縮小できます',
+                macHelpText: '⌘ キーを押しながらスクロールすると拡大縮小できます',
+                mobileHelpText: '地図は2本指で動かせます'
+            },
+            style: {
+                version: 8,
+                sources: {
+                    osm: {
+                        type: 'raster',
+                        tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+                        tileSize: 256,
+                        maxzoom: 19,
+                        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors'
+                    }
+                },
+                layers: [{ id: 'osm', source: 'osm', type: 'raster' }]
+            }
+        });
+        map.touchZoomRotate.disableRotation();
+        map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-left');
+        map.addControl(new maplibregl.ScaleControl({ maxWidth: 120, unit: 'metric' }));
+        new maplibregl.Marker().setLngLat(TACHIKAWA).addTo(map);
+
+        // UTCの "YYYYMMDDhhmmss" を日本時間の表示にする
+        function toJst(t) {
+            const d = new Date(Date.UTC(t.slice(0, 4), t.slice(4, 6) - 1, t.slice(6, 8), t.slice(8, 10), t.slice(10, 12)));
+            return d.toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        }
+
+        function drawRain(t) {
+            const tiles = ['https://www.jma.go.jp/bosai/jmatile/data/nowc/' + t.basetime +
+                '/none/' + t.validtime + '/surf/hrpns/{z}/{x}/{y}.png'];
+            LEVELS.forEach(([z, from, to]) => {
+                const id = 'rain' + z;
+                if (map.getLayer(id)) map.removeLayer(id);
+                if (map.getSource(id)) map.removeSource(id);
+                map.addSource(id, {
+                    type: 'raster', tiles, tileSize: 256, minzoom: z, maxzoom: z,
+                    attribution: '出典：<a href="https://www.jma.go.jp/bosai/nowc/" target="_blank">気象庁ホームページ（雨雲の動き）</a>'
+                });
+                map.addLayer({ id, source: id, type: 'raster', minzoom: from, maxzoom: to, paint: { 'raster-opacity': 0.7 } });
+            });
+        }
+
+        async function update() {
+            try {
+                const res = await fetch(TIMES_URL, { cache: 'no-store' });
+                if (!res.ok) throw new Error(res.status);
+                const latest = (await res.json())
+                    .filter(t => t.elements.includes('hrpns'))
+                    .sort((a, b) => b.validtime.localeCompare(a.validtime))[0];
+                if (latest.validtime !== shown) {
+                    drawRain(latest);
+                    shown = latest.validtime;
+                }
+                label.textContent = toJst(shown) + ' の雨雲';
+            } catch (e) {
+                label.textContent = shown
+                    ? toJst(shown) + ' の雨雲（更新できませんでした）'
+                    : '雨雲を取得できませんでした。通信を確認してください';
+            }
+        }
+
+        map.on('load', () => {
+            update();
+            // 1分ごとに新しい時刻があるか確認する
+            setInterval(() => { if (!document.hidden) update(); }, 60000);
+            document.addEventListener('visibilitychange', () => { if (!document.hidden) update(); });
+        });
+    </script>
+</body>
+
+</html>

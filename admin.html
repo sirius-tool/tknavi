@@ -180,6 +180,7 @@ main{padding:10px 12px 90px}
 
 .wxc{background:#fff;border:1px solid var(--bd);border-radius:18px;overflow:hidden;margin-top:14px}
 #wxf{display:block;width:100%;height:520px;border:0;background:#fff}
+#rdf{display:block;width:100%;height:420px;max-height:65vh;border:0}
 .wxn{color:var(--mut);font-size:12px;margin:10px 4px 0}
 button.pvb{font:inherit;font-weight:900;text-align:left;cursor:pointer;width:100%}
 #pvm{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.84)}
@@ -216,7 +217,7 @@ button.pvb{font:inherit;font-weight:900;text-align:left;cursor:pointer;width:100
   <div class="sbw"><p class="osn">STUDIXとたちこくナビneoはオープンソース（STUDIX: <a href="https://github.com/sirius-tool/studix" target="_blank" rel="noopener">github.com/sirius-tool/studix</a>）であり、管理者に学習情報等が抜き取られる心配は一切ございません。ご安心ください。</p><div class="sbnrow"><a class="sbn" href="https://sirius-tool.github.io/studix" target="_blank" rel="noopener">📚 学習管理アプリ「STUDIX」も是非ご利用ください！ →</a><a class="sbn" href="https://sirius-tool.github.io/tknavi-neo" target="_blank" rel="noopener">📝 考査の練習問題解くならたちこくナビneo! →</a></div><div class="pvr"><a class="pvb" href="promo-navi.html" target="_blank" rel="noopener"><span class="ic">🎬</span><span>たちこくナビ プロモーションビデオはこちら<small>約45秒でわかる、たちこくナビ</small></span><span class="arw">→</span></a><a class="pvb" href="promo.html" target="_blank" rel="noopener"><span class="ic">🎬</span><span>たちこくコミュニティ プロモーションビデオはこちら<small>30秒でわかる、みんなの広場</small></span><span class="arw">→</span></a><button type="button" class="pvb" id="pvv"><span class="ic">🎥</span><span>実写版たちこくナビプロモーションビデオはこちら<small>約2分でわかる、実写版たちこくナビ</small></span><span class="arw">▶</span></button></div></div>
     <div class="tools"><input id="q" placeholder="🔍 検索（/ キーで移動）"><div id="chips" style="display:contents"></div></div>
   <div class="grid" id="grid"></div>
-<section id="wxp" hidden><div class="wxc"><iframe id="wxf" title="東京都立川市曙町の天気予報" scrolling="no"></iframe></div><p class="wxn" id="wxl">🌤 天気予報を読み込み中…</p><p class="wxn">📍 東京都立川市曙町の天気予報（30分ごとに自動更新）</p></section>
+<section id="wxp" hidden><div class="wxc"><iframe id="rdf" title="雨雲レーダー（気象庁）"></iframe></div><p class="wxn">☔ 気象庁の雨雲レーダー（最新の実況に自動更新）</p><div class="wxc"><iframe id="wxf" title="東京都立川市曙町の天気予報" scrolling="no"></iframe></div><p class="wxn" id="wxl">🌤 天気予報を読み込み中…</p><p class="wxn">📍 東京都立川市曙町の天気予報（30分ごとに自動更新）</p></section>
 <template id="wxsrc">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/weather-icons/2.0.12/css/weather-icons.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/weather-icons/2.0.12/css/weather-icons-wind.css">
@@ -389,7 +390,7 @@ $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.t==ta
 setTimeout(ind,50);document.fonts&&document.fonts.ready.then(ind);
 /* ---- weather tab (embedded in an isolated iframe so jQuery / CSS can't clash with this page) ---- */
 let WXL=0;
-function wxShow(){const W=tab=='weather';$('.tools').hidden=W;$('#grid').hidden=W;$('#wxp').hidden=!W;if(W&&!WXL){WXL=1;wxLoad()}}
+function wxShow(){const W=tab=='weather';$('.tools').hidden=W;$('#grid').hidden=W;$('#wxp').hidden=!W;if(W&&!WXL){WXL=1;$('#rdf').src='radar.html';wxLoad()}}
 function wxLoad(){const f=$('#wxf');
  f.onload=()=>{$('#wxl').hidden=true;try{const d=f.contentDocument,fit=()=>{const h=d.body.scrollHeight;if(h>50&&Math.abs(f.offsetHeight-h)>2)f.style.height=h+'px'};fit();setInterval(()=>{if(!document.hidden)fit()},700)}catch(e){f.style.height='1100px'}};
  f.srcdoc='<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;padding:0;background:#fff;color:#222;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}</style></head><body>'+$('#wxsrc').innerHTML+'</body></html>'}
