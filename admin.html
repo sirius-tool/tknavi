@@ -180,7 +180,8 @@ main{padding:10px 12px 90px}
 
 .wxc{background:#fff;border:1px solid var(--bd);border-radius:18px;overflow:hidden;margin-top:14px}
 #wxf{display:block;width:100%;height:520px;border:0;background:#fff}
-#rdf{display:block;width:100%;height:420px;max-height:65vh;border:0}
+#rdf{display:block;width:100%;height:450px;max-height:70vh;border:0}
+@media(max-width:460px){.tabs .e{display:block}}
 .wxn{color:var(--mut);font-size:12px;margin:10px 4px 0}
 button.pvb{font:inherit;font-weight:900;text-align:left;cursor:pointer;width:100%}
 #pvm{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.84)}
@@ -201,7 +202,7 @@ button.pvb{font:inherit;font-weight:900;text-align:left;cursor:pointer;width:100
   <div class="hb"><button id="cmj" title="コメント欄へ移動">💬 コメント欄へ</button><button id="th" title="テーマ切替">🌓</button><button id="abt">ℹ️ 当サイトについて</button><button id="lock">🔒 管理</button></div>
 </header>
 <main id="home">
-  <div class="tbw"><nav class="tabs" id="tabs"><i id="ind"></i><button class="on" data-t="ranges">📄 範囲表</button><button data-t="tasks">📝 課題</button><button data-t="news">📢 お知らせ<span class="x">・ニュース</span></button><button data-t="events">📅 日程</button><button data-t="weather">🌤 天気予報</button></nav></div>
+  <div class="tbw"><nav class="tabs" id="tabs"><i id="ind"></i><button class="on" data-t="ranges"><span class="e">📄</span> 範囲表</button><button data-t="tasks"><span class="e">📝</span> 課題</button><button data-t="news"><span class="e">📢</span> お知らせ</button><button data-t="events"><span class="e">📅</span> 日程</button><button data-t="time"><span class="e">🚃</span> 時刻表</button><button data-t="weather"><span class="e">🌤</span> 天気予報</button></nav></div>
   <section class="hero">
     <div><h1>たちこくナビ</h1><p class="tw" id="tw"></p></div>
     <div class="stats">
@@ -217,7 +218,9 @@ button.pvb{font:inherit;font-weight:900;text-align:left;cursor:pointer;width:100
   <div class="sbw"><p class="osn">STUDIXとたちこくナビneoはオープンソース（STUDIX: <a href="https://github.com/sirius-tool/studix" target="_blank" rel="noopener">github.com/sirius-tool/studix</a>）であり、管理者に学習情報等が抜き取られる心配は一切ございません。ご安心ください。</p><div class="sbnrow"><a class="sbn" href="https://sirius-tool.github.io/studix" target="_blank" rel="noopener">📚 学習管理アプリ「STUDIX」も是非ご利用ください！ →</a><a class="sbn" href="https://sirius-tool.github.io/tknavi-neo" target="_blank" rel="noopener">📝 考査の練習問題解くならたちこくナビneo! →</a></div><div class="pvr"><a class="pvb" href="promo-navi.html" target="_blank" rel="noopener"><span class="ic">🎬</span><span>たちこくナビ プロモーションビデオはこちら<small>約45秒でわかる、たちこくナビ</small></span><span class="arw">→</span></a><a class="pvb" href="promo.html" target="_blank" rel="noopener"><span class="ic">🎬</span><span>たちこくコミュニティ プロモーションビデオはこちら<small>30秒でわかる、みんなの広場</small></span><span class="arw">→</span></a><button type="button" class="pvb" id="pvv"><span class="ic">🎥</span><span>実写版たちこくナビプロモーションビデオはこちら<small>約2分でわかる、実写版たちこくナビ</small></span><span class="arw">▶</span></button></div></div>
     <div class="tools"><input id="q" placeholder="🔍 検索（/ キーで移動）"><div id="chips" style="display:contents"></div></div>
   <div class="grid" id="grid"></div>
-<section id="wxp" hidden><div class="wxc"><iframe id="rdf" title="雨雲レーダー（気象庁）"></iframe></div><p class="wxn">☔ 気象庁の雨雲レーダー（最新の実況に自動更新）</p><div class="wxc"><iframe id="wxf" title="東京都立川市曙町の天気予報" scrolling="no"></iframe></div><p class="wxn" id="wxl">🌤 天気予報を読み込み中…</p><p class="wxn">📍 東京都立川市曙町の天気予報（30分ごとに自動更新）</p></section>
+<section id="ttp" hidden></section>
+<script src="timetable.js"></script>
+<section id="wxp" hidden><div class="wxc"><iframe id="rdf" title="Windy.com の気象地図"></iframe></div><p class="wxn">🌬 Windy.com の気象地図（ECMWFの予報）</p><div class="wxc"><iframe id="wxf" title="東京都立川市曙町の天気予報" scrolling="no"></iframe></div><p class="wxn" id="wxl">🌤 天気予報を読み込み中…</p><p class="wxn">📍 東京都立川市曙町の天気予報（30分ごとに自動更新）</p></section>
 <template id="wxsrc">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/weather-icons/2.0.12/css/weather-icons.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/weather-icons/2.0.12/css/weather-icons-wind.css">
@@ -252,7 +255,7 @@ button.pvb{font:inherit;font-weight:900;text-align:left;cursor:pointer;width:100
   <div class="fg">
     <div class="fc"><b>📄 範囲表</b><p>どの考査（例：2学期期末考査）のものかが一目でわかる形で、範囲表のPDFをダウンロード・閲覧できます。試験日や備考も確認できます。</p></div>
     <div class="fc"><b>📝 課題</b><p>教科・期限・内容を一覧で確認。「あと何日」がカウントダウンされ、期限が近いものは赤く光って知らせます。終わったら「完了」にチェックすれば、達成率リングが伸びます。</p></div>
-    <div class="fc"><b>📢 お知らせ・ニュース</b><p>行事の変更や重要な連絡を掲載します。ピン留めされたお知らせは先頭に表示され、最新の1件はトップにも顔を出します。</p></div>
+    <div class="fc"><b>📢 お知らせ</b><p>行事の変更や重要な連絡を掲載します。ピン留めされたお知らせは先頭に表示され、最新の1件はトップにも顔を出します。</p></div>
     <div class="fc"><b>💬 コメント</b><p>ページ下部のコメント欄で、感想や要望を気軽に書き込めます。不適切なコメントは管理者が削除します。また、AIによる自動チェックで不適切な可能性があると判定されたコメントは、管理者が確認するまで表示されません。気になる投稿や、範囲表などの間違いは、各カードの「🚩 報告」から知らせてください。返信は折りたたまれていて、「すべての返信を見る」で開けます（開閉の状態は端末が覚えています）。ニックネームも、次回のために端末に保存されます。👍で共感も伝えられます。荒らしコメント対策機能追加しました。不適切な言葉（NGワード）は、伏せ字や記号をはさんでも自動で投稿できなくなります。</p></div>
     <div class="fc"><b>📅 日程カウントダウン</b><p>考査や模試の日程を登録すると、「考査まであと◯日」「模試まであと◯日」がトップに表示されます。考査の時間割（1日目・2日目…の教科）も登録でき、カードから確認できます。</p></div>
     <div class="fc"><b>🔍 検索と絞り込み</b><p>キーワード検索と、考査・教科ごとの絞り込みができます。「/」キーを押すとすぐ検索欄に移動できます。</p></div>
@@ -390,7 +393,7 @@ $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.t==ta
 setTimeout(ind,50);document.fonts&&document.fonts.ready.then(ind);
 /* ---- weather tab (embedded in an isolated iframe so jQuery / CSS can't clash with this page) ---- */
 let WXL=0;
-function wxShow(){const W=tab=='weather';$('.tools').hidden=W;$('#grid').hidden=W;$('#wxp').hidden=!W;if(W&&!WXL){WXL=1;$('#rdf').src='radar.html';wxLoad()}}
+function wxShow(){const W=tab=='weather';const J=tab=='time';$('.tools').hidden=$('#grid').hidden=W||J;$('#ttp').hidden=!J;if(J)ttShow();$('#wxp').hidden=!W;if(W&&!WXL){WXL=1;$('#rdf').src='https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=°C&metricWind=m/s&zoom=11&overlay=wind&product=ecmwf&level=surface&lat=35.675&lon=139.482&detailLat=35.709&detailLon=139.42&detail=true&message=true';wxLoad()}}
 function wxLoad(){const f=$('#wxf');
  f.onload=()=>{$('#wxl').hidden=true;try{const d=f.contentDocument,fit=()=>{const h=d.body.scrollHeight;if(h>50&&Math.abs(f.offsetHeight-h)>2)f.style.height=h+'px'};fit();setInterval(()=>{if(!document.hidden)fit()},700)}catch(e){f.style.height='1100px'}};
  f.srcdoc='<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;padding:0;background:#fff;color:#222;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}</style></head><body>'+$('#wxsrc').innerHTML+'</body></html>'}
