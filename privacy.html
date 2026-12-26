@@ -70,14 +70,16 @@
 <tr><td>天気予報ウィジェット（senetwork.co.jp）</td><td>「天気予報」タブでの天気情報の取得・表示（天気データ・スタイル・スクリプトの配信）</td><td>IPアドレス、ブラウザ・端末情報、参照元URL</td></tr>
 <tr><td>Google Hosted Libraries（ajax.googleapis.com）</td><td>天気予報ウィジェットが利用するJavaScriptライブラリ（jQuery）の配信</td><td>IPアドレス、ブラウザ・端末情報、参照元URL</td></tr>
 <tr><td>cdnjs（cdnjs.cloudflare.com）</td><td>天気予報ウィジェットが利用するアイコンフォント等の配信</td><td>IPアドレス、ブラウザ・端末情報、参照元URL</td></tr>
-<tr><td>Windy.com（embed.windy.com）</td><td>「天気予報」タブの気象地図の表示</td><td>IPアドレス、ブラウザ・端末情報、参照元URL、Cookie等</td></tr>
+<tr><td>気象庁ホームページ（www.jma.go.jp）</td><td>「天気予報」タブの雨雲レーダー（雨雲の画像・時刻情報の取得）</td><td>IPアドレス、ブラウザ・端末情報、参照元URL</td></tr>
+<tr><td>OpenStreetMap（tile.openstreetmap.org）</td><td>雨雲レーダーの背景地図の配信</td><td>IPアドレス、ブラウザ・端末情報、参照元URL</td></tr>
+<tr><td>unpkg（unpkg.com）</td><td>雨雲レーダーの地図表示ライブラリ（MapLibre GL JS）の配信</td><td>IPアドレス、ブラウザ・端末情報、参照元URL</td></tr>
 <tr><td>AIアシスタント機能（ai-sensei.studix-app.workers.dev）</td><td>AIアシスタント機能の提供</td><td>IPアドレス、ブラウザ・端末情報、入力された内容</td></tr>
 <tr><td>ホスティング・配信事業者</td><td>本サービスの配信</td><td>アクセスログ（IPアドレス、日時、ブラウザ・端末情報、参照元URL等）</td></tr>
 </tbody></table></div>
 <ol class="c">
 <li>各外部サービスにおける情報の取扱いは、それぞれの提供者のプライバシーポリシー等に従います。</li>
 <li>広告配信事業者は、Cookie等を用いて、当サイトや他のサイトへのアクセス情報（氏名・住所・メールアドレス等は含みません。）を取得し、利用者の興味・関心に応じた広告の表示や効果測定に利用することがあります。Cookieは、ブラウザの設定により無効にすることができます。ただし、無効にすると、一部の機能が利用できなくなる場合があります。</li>
-<li>天気予報ウィジェットに関する外部サービス（senetwork.co.jp、ajax.googleapis.com、cdnjs.cloudflare.com）との通信は、「天気予報」タブを開いたときにのみ発生します。気象地図の外部サービス（embed.windy.com）との通信も同様です。天気予報の地点と気象地図の表示位置は立川市周辺に固定した初期値であり、当サイトが利用者の位置情報を取得することはありません。</li>
+<li>天気予報ウィジェットに関する外部サービス（senetwork.co.jp、ajax.googleapis.com、cdnjs.cloudflare.com）との通信は、「天気予報」タブを開いたときにのみ発生します。雨雲レーダーに関する外部サービス（www.jma.go.jp、tile.openstreetmap.org、unpkg.com）との通信も同様です。天気予報の地点と雨雲レーダーの初期表示位置は東京都立川市曙町であり、当サイトが利用者の位置情報を取得することはありません。</li>
 <li>Googleアナリティクスによるデータの収集は、Googleが提供する「Google アナリティクス オプトアウト アドオン」（<a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">https://tools.google.com/dlpage/gaoptout</a>）を利用するか、ブラウザのCookie設定を無効にすることで拒否できます。Googleによるデータの取扱いについては、<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Googleのポリシー</a>をご確認ください。</li>
 <li>プッシュ通知に関する通信（Firebase SDKの読み込みを含む）は、通知をオンにした場合にのみ発生します。通知は、画面上部の「通知」ボタンから、いつでもオフにできます。</li>
 </ol>

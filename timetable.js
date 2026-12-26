@@ -23,7 +23,9 @@ const T=[
 '14284255|06172632374756|041218253138455258|041016212633414958|07162535435257!|0207!1320304050|000920304050|001020314151|011121314151|011121314151|01112131414652|0111192634414956|0312202836445058|0512192634425058|061423334250|00102029394959|0818314455|07183348|082849',
 ['14284356|0717283950|00102030394857',C,A,B,C,A,B,C,A,B,C,A,B,'061525354555|0515263951|03183349|082849'].join('|')],
 ['立川バス 立川国際中等→立川駅北口',6,
-'133555|194758|1642|0126|1352|37|22|0716|03214448|1021313555|193954|1939|0522|1555|34|13',null,null]
+'133555|194758|1642|0126|1352|37|22|0716|03214448|1021313555|193954|1939|0522|1555|34|13',
+'26|042444|042444|042751|1438|012548|103557|2244|0950|1337|002556|2145|0752|38|1653',
+'20|0141|012141|0126|1156|41|26|1156|41|2656|2146|1136|21|0650|30']
 ];
 const MARK={C:'中特',O:'青特',T:'通特',L:'特急',M:'むさしの',H:'ホリデー快速',R:'快速',F:'各停'};
 const DEST={s:'新宿',o:'大宮',c:'千葉',k:'武蔵小金井',m:'三鷹',t:'豊田',h:'八王子',e:'大月',f:'甲府',g:'河口湖',r:'竜王',a:'松本',b:'白馬',i:'五日市',w:'河辺',j:'拝島',u:'中原',q:'高松','!':'一部日のみ'};
@@ -38,48 +40,60 @@ function dayType(d){
   return d.getDay()===6?1:0;
 }
 
+// 路線iの曜日kの発車一覧
+const list=(i,k)=>{
+  const [,start,wd,sat,hol=sat]=T[i];
+  return [wd,sat,hol][k].split('|').flatMap((row,n)=>[...row.replace(/ /g,'').matchAll(/([A-Z]?)(\d\d)([a-z!]*)/g)].map(([,m,min,d])=>(
+    {h:start+n,min,t:(start+n)*60+ +min,note:[MARK[m],...[...d].map(c=>DEST[c])].filter(Boolean).join(' ')})));
+};
+const left=m=>m>0?`あと${m>=60?Math.floor(m/60)+'時間':''}${m%60}分`:'まもなく';
+
 const root=document.getElementById('ttp');
 root.innerHTML=`<style>
-#ttp select,#ttp .dy button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px}
-#ttp select{width:100%;margin-top:14px;background:var(--bg)}
+#ttp button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px}
+#ttp .bd button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;margin-top:6px;text-align:left}
+#ttp .bd b{font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}#ttp .bd small{display:block}
 #ttp .dy{display:flex;gap:6px;margin:8px 0}#ttp .dy button{flex:1}
-#ttp .dy .on{border-color:var(--a);box-shadow:inset 0 0 0 2px var(--a);font-weight:700}
-#ttp .nx{font-weight:700;margin:10px 4px}
+#ttp button.on{border-color:var(--a);box-shadow:inset 0 0 0 2px var(--a);font-weight:700}
+#ttp h3{font-size:15px;margin:16px 4px 4px}
 #ttp table{width:100%;border-collapse:collapse;background:var(--card);font-variant-numeric:tabular-nums}
 #ttp th,#ttp td{border:1px solid var(--bd);padding:6px;vertical-align:top}#ttp th{width:3.2em}
 #ttp td span{display:inline-block;min-width:2.4em;margin:0 6px 2px 0;font-size:16px}
-#ttp small{font-size:10px;color:var(--mut)}#ttp .past{opacity:.4}#ttp .next{outline:2px solid var(--a);border-radius:4px}
-</style><select aria-label="路線と方面">${T.map((t,i)=>`<option value="${i}">${t[0]}</option>`).join('')}</select>
+#ttp small{font-size:11px;font-weight:400;color:var(--mut)}#ttp .past{opacity:.4}#ttp .next{outline:2px solid var(--a);border-radius:4px}
+</style><h3>次の発車まで（選ぶと時刻表を表示）</h3><div class="bd"></div><h3 class="nm"></h3>
 <div class="dy">${['平日','土曜','日祝'].map((n,i)=>`<button data-d="${i}">${n}</button>`).join('')}</div><div class="out"></div>`;
-const sel=root.querySelector('select'),out=root.querySelector('.out');
-let day=dayType(svc());
+const $q=c=>root.querySelector(c);
+let line=0,day=dayType(svc());
 
 function draw(){
-  const i=+sel.value,[name,start,wd,sat,hol]=T[i];
-  const data=[wd,sat,hol===undefined?sat:hol][day];
-  const link=`<a href="${LINK[name.startsWith('立川バス')?2:name.startsWith('多摩')?1:0]}" target="_blank" rel="noopener">公式の時刻表</a>`;
-  root.querySelectorAll('.dy button').forEach(b=>b.classList.toggle('on',+b.dataset.d===day));
-  if(!data){out.innerHTML=`<p class="nx">このバスの土曜・日祝の時刻は未登録です。${link}を確認してください。</p>`;return}
-  const s=svc(),now=s.getHours()*60+s.getMinutes()+180,today=day===dayType(s);
-  let next='';
-  const rows=data.split('|').map((row,n)=>{
-    const h=start+n;
-    const cells=[...row.replace(/ /g,'').matchAll(/([A-Z]?)(\d\d)([a-z!]*)/g)].map(([,m,min,d])=>{
-      const note=[MARK[m],...[...d].map(c=>DEST[c])].filter(Boolean).join(' ');
-      let cls='';
-      if(today){
-        if(h*60+ +min<now)cls='past';
-        else if(!next){cls='next';next=`次は ${h%24}:${min} ${note}`}
-      }
-      return `<span class="${cls}">${min}${note?`<small> ${note}</small>`:''}</span>`;
-    }).join('');
-    return `<tr><th>${h%24}時</th><td>${cells}</td></tr>`;
+  const s=svc(),now=s.getHours()*60+s.getMinutes()+180,today=dayType(s);
+  $q('.bd').innerHTML=T.map(([name],i)=>{
+    const e=list(i,today).find(x=>x.t>=now);
+    return `<button data-i="${i}" class="${i===line?'on':''}"><span>${name}<small>${e?`${e.h%24}:${e.min} 発 ${e.note}`:''}</small></span><b>${e?left(e.t-now):'本日終了'}</b></button>`;
   }).join('');
-  out.innerHTML=`<p class="nx">${today?next||'本日の運行は終了しました':''}</p><table>${rows}</table>
+  const name=T[line][0];
+  const link=`<a href="${LINK[name.startsWith('立川バス')?2:name.startsWith('多摩')?1:0]}" target="_blank" rel="noopener">公式の時刻表</a>`;
+  $q('.nm').textContent=name;
+  root.querySelectorAll('.dy button').forEach(b=>b.classList.toggle('on',+b.dataset.d===day));
+  const rows={};let found=false;
+  for(const e of list(line,day)){
+    let cls='';
+    if(day===today){
+      if(e.t<now)cls='past';
+      else if(!found){cls='next';found=true}
+    }
+    (rows[e.h]||=[]).push(`<span class="${cls}">${e.min}${e.note?`<small> ${e.note}</small>`:''}</span>`);
+  }
+  $q('.out').innerHTML=`<table>${Object.keys(rows).map(h=>`<tr><th>${h%24}時</th><td>${rows[h].join('')}</td></tr>`).join('')}</table>
 <p class="wxn">行き先の表示がない列車は、選んだ方面の主な行き先（中央線の下りは高尾、南武線は川崎）です。ダイヤ改正や臨時運行があるため、${link}も確認してください。</p>`;
 }
-sel.onchange=draw;
-root.querySelector('.dy').onclick=e=>{const b=e.target.closest('button');if(b){day=+b.dataset.d;draw()}};
+root.onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.i)line=+b.dataset.i;else day=+b.dataset.d;
+  draw();
+};
 window.ttShow=()=>{day=dayType(svc());draw()};
-setInterval(()=>{if(!root.hidden&&!document.hidden)draw()},30000);
+const tick=()=>{if(!root.hidden&&!document.hidden)draw()};
+setInterval(tick,15000);
+document.addEventListener('visibilitychange',tick);
 })();
